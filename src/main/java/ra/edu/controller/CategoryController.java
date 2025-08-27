@@ -2,6 +2,9 @@ package ra.edu.controller;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -18,8 +21,8 @@ public class CategoryController {
     private final ICategoryService categoryService;
     // lấy danh sách
     @GetMapping
-    public ResponseEntity<List<Category>> getAllCategories(){
-        return new ResponseEntity<>(categoryService.getAll(), HttpStatus.OK);
+    public ResponseEntity<Page<Category>> getAllCategories(@PageableDefault(page = 0, size = 2) Pageable pageable){
+        return new ResponseEntity<>(categoryService.getAll(pageable), HttpStatus.OK);
     }
     // lấy theo id
     @GetMapping("/{id}")

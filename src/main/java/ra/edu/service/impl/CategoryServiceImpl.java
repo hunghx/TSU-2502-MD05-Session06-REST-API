@@ -1,6 +1,8 @@
 package ra.edu.service.impl;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import ra.edu.exception.NotFoundException;
 import ra.edu.model.entity.Category;
@@ -15,8 +17,8 @@ import java.util.NoSuchElementException;
 public class CategoryServiceImpl implements ICategoryService {
     private final ICategoryRepository categoryRepository; // tương tự autowired : constructor injection
     @Override
-    public List<Category> getAll() {
-        return categoryRepository.findAll();
+    public Page<Category> getAll(Pageable pageable) {
+        return categoryRepository.findAll(pageable);
     }
 
     @Override
